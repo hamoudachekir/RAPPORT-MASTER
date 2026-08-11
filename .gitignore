@@ -1,0 +1,23 @@
+# LaTeX build artifacts
+*.aux
+*.toc
+*.out
+*.lof
+*.lot
+*.log
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.maf
+*.mtc
+*.mtc*
+*_minted*/
+*.bbl
+*.blg
+*.nav
+*.snm
+*.vrb
+*.bcf
+*.run.xml
+pass*.log
+build*.txt

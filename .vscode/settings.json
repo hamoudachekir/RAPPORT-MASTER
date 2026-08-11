@@ -1,0 +1,72 @@
+{
+  "latex-workshop.latex.autoBuild.run": "onSave",
+  "latex-workshop.latex.outDir": "%DIR%/build",
+  "latex-workshop.view.pdf.viewer": "tab",
+  "latex-workshop.latex.autoClean.run": "never",
+  "latex-workshop.latex.recipe.default": "latexmk (unlock pdf)",
+  "latex-workshop.latex.tools": [
+    {
+      "name": "latexmk-unlock",
+      "command": "powershell",
+      "args": [
+        "-NoProfile",
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        "%DIR%/scripts/build-latex.ps1"
+      ]
+    },
+    {
+      "name": "latexmk",
+      "command": "latexmk",
+      "args": [
+        "-pdf",
+        "-interaction=nonstopmode",
+        "-file-line-error",
+        "-synctex=1",
+        "-outdir=%OUTDIR%",
+        "%DOC%"
+      ]
+    }
+  ],
+  "latex-workshop.latex.recipes": [
+    {
+      "name": "latexmk (unlock pdf)",
+      "tools": ["latexmk-unlock"]
+    },
+    {
+      "name": "latexmk",
+      "tools": ["latexmk"]
+    }
+  ],
+  "files.exclude": {
+    "**/*.aux": true,
+    "**/*.toc": true,
+    "**/*.out": true,
+    "**/*.lof": true,
+    "**/*.lot": true,
+    "**/*.log": true,
+    "**/*.fls": true,
+    "**/*.fdb_latexmk": true,
+    "**/*.synctex.gz": true,
+    "**/*.maf": true,
+    "**/*.mtc": true,
+    "**/*.mtc0": true,
+    "**/*.mtc1": true,
+    "**/*.mtc2": true,
+    "**/*.mtc3": true,
+    "**/*.mtc4": true,
+    "**/*.mtc5": true,
+    "**/*.mtc6": true,
+    "**/*.mtc7": true,
+    "**/*.mtc8": true,
+    "**/main.locked-*.pdf": true,
+    "**/_minted*": true
+  },
+  "files.associations": {
+    "*.aux": "plaintext",
+    "*.toc": "plaintext",
+    "*.out": "plaintext",
+    "*.log": "plaintext"
+  }
+}
